@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-api
+  namespace: demo
+spec:
+  # LoadBalancer gives a public AWS endpoint on EKS.
+  # On a local kind cluster use: kubectl port-forward svc/demo-api 8080:80 -n demo
+  type: LoadBalancer
+  selector:
+    app: demo-api
+  ports:
+    - port: 80
+      targetPort: 8080
