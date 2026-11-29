@@ -39,7 +39,9 @@ A small Python API that goes all the way from code to a running Kubernetes clust
 
 ### 1. Locally (free)
 
-Needs Docker, [kind](https://kind.sigs.k8s.io/) and kubectl.
+**Easiest:** on GitHub click **Code → Codespaces → Create codespace on main**. Docker, kind, kubectl and Terraform come pre-installed (see `.devcontainer/`).
+
+Or on your own machine: needs Docker, [kind](https://kind.sigs.k8s.io/) and kubectl.
 
 ```bash
 cd app && pip install -r requirements-dev.txt && pytest -q && cd ..
