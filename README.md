@@ -67,6 +67,10 @@ Then in GitHub → **Settings → Secrets and variables → Actions**, add a sec
 
 - `AWS_ROLE_ARN` = the `github_actions_role_arn` output
 
+and on the **Variables** tab add:
+
+- `DEPLOY_ENABLED` = `true`
+
 Push to `main`. The pipeline tests, builds, pushes and deploys. Get the URL:
 
 ```bash

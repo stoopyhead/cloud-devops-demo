@@ -45,7 +45,9 @@ jobs:
   build-and-deploy:
     name: Build, push and deploy
     needs: [test, terraform-check]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Runs only after you set the repo variable DEPLOY_ENABLED=true (see README),
+    # so the pipeline stays green before the AWS infrastructure exists.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
